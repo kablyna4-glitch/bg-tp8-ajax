@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Exo 2</title></head>
+<body>
+    <h1>Bienvenue sur Single Page App (Exo 2)</h1>
+    <!-- <button> au lieu de submit : aucun envoi de formulaire, aucune navigation.
+         Le clic exécute getData() défini dans script.js -->
+    <button onclick="getData()">Obtenir les données</button>
+
+    <!-- Liaison avec le fichier JS situé dans /static -->
+    <script src="{{url_for('static', filename='script.js')}}"></script>
+</body>
+</html>
