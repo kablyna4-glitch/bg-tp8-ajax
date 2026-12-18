@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion Persons - SPA (Exo 6)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="container">
+        <!-- Formulaire d'ajout (affiché par défaut) -->
+        <div id="form_container">
+            <!-- <form action="addPerson" method="POST"> -->
+                <div class="form_group">
+                    <label class="form_label">Nom:</label>
+                    <input type="text" id="form_nom" class="form_field" name="valNom"/>
+                </div>
+                <div class="form_group">
+                    <label class="form_label">Prenom:</label>
+                    <input type="text" id="form_prenom" class="form_field" name="valPrenom"/>
+                </div>
+                <div class="form_group">
+                    <label class="form_label">Points:</label>
+                    <input type="number" id="form_points" class="form_field" name="valPoints"/>
+                </div>
+                <button class="btn-add" onclick="doNewData()">
+                    Ajouter
+                </button>
+                <button class="btn-actualiser" onclick="actualiser()">
+                    Actualiser
+                </button>
+            <!-- </form> -->
+        </div>
+
+        <!-- Formulaire d'édition (caché par défaut via hidden="true") (TP8 slide 76) -->
+        <div id="form_edit_container" hidden="true">
+            <div class="form_group">
+                <label class="form_label">id:</label>
+                <!-- Champ id en lecture seule (readOnly="true") -->
+                <input type="text" id="form_edit_id" class="form_field" name="valId" readonly="true"/>
+            </div>
+            <div class="form_group">
+                <label class="form_label">Nom:</label>
+                <input type="text" id="form_edit_nom" class="form_field" name="valNom"/>
+            </div>
+            <div class="form_group">
+                <label class="form_label">Prenom:</label>
+                <input type="text" id="form_edit_prenom" class="form_field" name="valPrenom"/>
+            </div>
+            <div class="form_group">
+                <label class="form_label">Points:</label>
+                <input type="number" id="form_edit_points" class="form_field" name="valPoints"/>
+            </div>
+            <!-- Bouton Edit pour valider la mise à jour (PUT) -->
+            <button class="btn-add" onclick="doEditData()">
+                Edit
+            </button>
+            <!-- Bouton Annuler pour revenir au formulaire d'ajout -->
+            <button class="btn-actualiser" onclick="annulerEdit()">
+                Annuler
+            </button>
+        </div>
+
+        <!-- Tableau HTML avec colonne Edit ajoutée (TP8 slide 73) -->
+        <table border="1">
+            <tr>
+                <th class="col_number">N°</th>
+                <th class="col_text">Nom</th>
+                <th class="col_text">Prénom</th>
+                <th class="col_number">Points</th>
+                <th class="col_chkbox">Select</th>
+                <th class="col_edit">Edit</th>
+            </tr>
+        </table>
+
+        <!-- Zone de résumé -->
+        <div id="summary_container">
+            <p id="p1">0 ligne(s)</p>
+            <p id="p3">Totale point(s)= 0</p>
+        </div>
+
+        <!-- Boutons Console Tableau et Supprimer en bas à droite (TP8 slide 66) -->
+        <div id="container_btn">
+            <button class="btn-console" onclick="consoleTableau()">
+                Console Tableau
+            </button>
+            <button class="btn-del" onclick="deleteRow()">
+                Supprimer
+            </button>
+        </div>
+    </div>
+
+    <!-- Script JavaScript AJAX -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

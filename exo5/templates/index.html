@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion Persons - SPA (Exo 5)</title>
+    <!-- Feuille de style CSS dans le dossier static -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="container">
+        <!-- Formulaire d'ajout : l'élément <form> est commenté car l'envoi se fait en AJAX (TP8 slide 47) -->
+        <div id="form_container">
+            <!-- <form action="addPerson" method="POST"> -->
+                <div class="form_group">
+                    <label class="form_label">Nom:</label>
+                    <input type="text" id="form_nom" class="form_field" name="valNom"/>
+                </div>
+                <div class="form_group">
+                    <label class="form_label">Prenom:</label>
+                    <input type="text" id="form_prenom" class="form_field" name="valPrenom"/>
+                </div>
+                <div class="form_group">
+                    <label class="form_label">Points:</label>
+                    <input type="number" id="form_points" class="form_field" name="valPoints"/>
+                </div>
+                <!-- Bouton Ajouter converti en <button> avec onclick="doNewData()" (TP8 slide 61) -->
+                <button class="btn-add" onclick="doNewData()">
+                    Ajouter
+                </button>
+                <!-- Bouton Actualiser pour recharger la liste depuis le serveur en AJAX (TP8 slide 47) -->
+                <button class="btn-actualiser" onclick="actualiser()">
+                    Actualiser
+                </button>
+            <!-- </form> -->
+        </div>
+
+        <!-- Tableau HTML : corps vidé (sans Jinja), rempli dynamiquement par JavaScript (TP8 slide 46) -->
+        <table border="1">
+            <tr>
+                <th class="col_number">N°</th>
+                <th class="col_text">Nom</th>
+                <th class="col_text">Prénom</th>
+                <th class="col_number">Points</th>
+                <th class="col_chkbox">Select</th>
+            </tr>
+        </table>
+
+        <!-- Zone de résumé : nombre de lignes et total des points mis à jour par JS (TP8 slide 46) -->
+        <div id="summary_container">
+            <p id="p1">0 ligne(s)</p>
+            <p id="p3">Totale point(s)= 0</p>
+        </div>
+    </div>
+
+    <!-- Script JavaScript AJAX (chargé à la fin pour que le DOM soit prêt pour init()) -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

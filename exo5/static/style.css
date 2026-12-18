@@ -1,0 +1,118 @@
+/* ===================================================================== */
+/* TP8 - Exercice 5 : Feuille de style CSS pour Gestion Persons (SPA)    */
+/* ===================================================================== */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+    margin: 20px;
+}
+
+/* Conteneur principal centré */
+#container {
+    width: 90%;
+    max-width: 950px;
+    margin: auto;
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 15px;
+}
+
+/* Conteneur du formulaire d'ajout */
+#form_container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.form_group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.form_label {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.form_field {
+    height: 26px;
+    padding: 2px 6px;
+    border: 1px solid #999;
+}
+
+/* Bouton Ajouter vert */
+.btn-add {
+    background-color: #009900;
+    height: 32px;
+    padding: 0 12px;
+    cursor: pointer;
+    border: 0px;
+    color: white;
+    font-weight: bold;
+}
+
+/* Bouton Actualiser noir (règle demandée au TP8 slide 47) */
+.btn-actualiser {
+    background-color: black;
+    height: 32px;
+    padding: 0 12px;
+    cursor: pointer;
+    border: 0px;
+    color: white;
+    font-weight: bold;
+}
+
+/* Tableau des personnes */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #0a7dbd;
+    color: white;
+    padding: 8px;
+    font-size: 13px;
+}
+
+td {
+    padding: 6px 8px;
+    font-size: 13px;
+    border: 1px solid #ddd;
+}
+
+/* Largeurs et alignements des colonnes */
+.col_number {
+    text-align: center;
+    width: 10%;
+}
+
+.col_text {
+    text-align: left;
+    width: 35%;
+}
+
+.col_chkbox {
+    text-align: center;
+    width: 10%;
+}
+
+/* Barre de résumé en bas du tableau */
+#summary_container {
+    display: flex;
+    justify-content: space-between;
+    background-color: #ececec;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #333;
+    border: 1px solid #ddd;
+    border-top: none;
+}
+
+#summary_container p {
+    margin: 0;
+}
