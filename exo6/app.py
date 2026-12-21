@@ -1,127 +1,115 @@
-from flask import Flask, render_template, request, jsonify, make_response  # Modules Flask nécessaires pour la SPA et l'API REST
-from flaskext.mysql import MySQL  # Connecteur Flask-MySQL
+# Service Web REST CRUD sur PERSON (TP s.22-27 ; Cours s.115-129)
 
-# Instanciation de l'application Flask
+from flask import Flask, request, jsonify, make_response, render_template
+from flaskext.mysql import MySQL
+
 app = Flask(__name__)
 
-# Création de l'instance du connecteur MySQL
-mysql = MySQL()
-
-# Configuration de la connexion MySQL (identique au TP7)
-app.config['MYSQL_DATABASE_HOST'] = 'localhost'      # Hôte MySQL
-app.config['MYSQL_DATABASE_PORT'] = 3306             # Port MySQL
-app.config['MYSQL_DATABASE_USER'] = 'root'           # Utilisateur MySQL
-app.config['MYSQL_DATABASE_PASSWORD'] = 'pass_root'  # Mot de passe MySQL
-app.config['MYSQL_DATABASE_DB'] = 'db_persons'       # Base de données cible
-
-# Initialisation du connecteur MySQL avec Flask
-mysql.init_app(app)
-
-
-# Route "/" : Page unique de l'application SPA (TP8 slide 45)
+app.config['MYSQL_DATABASE_HOST'] = 'localhost'
+app.config['MYSQL_DATABASE_USER'] = 'root'
+app.config['MYSQL_DATABASE_PASSWORD'] = 'pass_root'
+app.config['MYSQL_DATABASE_DB'] = 'db_persons'
+mysql = MySQL(app)
 
 @app.route('/')
 def index():
     return render_template('index.html')
 
-# Endpoint 1 : CONSULTATION (SELECT) - GET /api/persons (TP8 slide 24)
 
+# CONSULTATION : GET -> 200 (TP s.24)
 @app.route('/api/persons', methods=["GET"])
 def selectPersons():
-    # Connexion à la BD
+
+    #CONNEXION A LA BD
     conn = mysql.connect()
     cursor = conn.cursor()
 
-    # Requête SQL SELECT
+    #REQUETE SQL SELECT
     cursor.execute("SELECT id, nom, prenom, points from PERSON")
 
-    # Préparation du JSON à partir des lignes et des en-têtes de colonnes
+    #PREPARER LE FICHIER JSON
     data = cursor.fetchall()
-    row_headers = [x[0] for x in cursor.description]
+    row_headers = [x[0] for x in cursor.description]   # noms des colonnes
 
     cursor.close()
 
     json_data = []
-    for result in data:
+    for result in data:                                # tuple -> dictionnaire
         json_data.append(dict(zip(row_headers, result)))
+
 
     return make_response(jsonify(json_data), 200)
 
-# Endpoint 2 : INSERTION (INSERT) - POST /api/persons (TP8 slide 25)
+
+
 
 @app.route('/api/persons', methods=["POST"])
 def insertPerson():
-    # Récupération des données du formulaire envoyées en AJAX
-    nom    = request.form["valNom"]
+
+    nom = request.form["valNom"]            # données du formulaire
     prenom = request.form["valPrenom"]
     points = request.form["valPoints"]
 
-    # Connexion à la BD
+    #CONNEXION A LA BD
     conn = mysql.connect()
     cursor = conn.cursor()
 
-    # Calcul du nouvel id (max(id) + 1)
-    cursor.execute("SELECT max(id) from PERSON")
+    #RECUPERATION LE MAX ID
+    cursor.execute("SELECT max(id) from PERSON")       # calcul du nouvel id
     max_ID = cursor.fetchall()[0][0]
-    if max_ID is None:
-        max_ID = 0
     new_ID = str(max_ID + 1)
 
-    # Requête SQL INSERT
-    req = "INSERT INTO person VALUES(" + new_ID + ", '" + nom + "', '" + prenom + "', " + points + ")"
+    #REQUETE SQL INSERT
+    req = "INSERT INTO person VALUES("+new_ID+', "'+nom+'", "'+prenom+'",'+points+')'
 
     cursor.execute(req)
-    conn.commit()
-    cursor.close()
 
-    # Retour de l'id créé en JSON (statut 201 Created)
-    json_data = [{'id': int(new_ID)}]
+    conn.commit()                                      # valider l'écriture
+    cursor.close()
+    json_data = [{'id': int(new_ID)}]                  # id renvoyé au client
 
     return make_response(jsonify(json_data), 201)
 
-# Endpoint 3 : MISE A JOUR (UPDATE) - PUT /api/persons/<id> (TP8 slide 26)
-# Utilisé par le formulaire d'édition de l'Exo 6 (slide 83)
 
+# MISE A JOUR : PUT -> 200 (TP s.26)
 @app.route('/api/persons/<string:id>', methods=["PUT"])
 def updatePerson(id):
-    # Récupération des nouvelles valeurs envoyées en PUT
-    nom    = request.form["valNom"]
+
+    #RECU DES DONNEE FORMULAIRE
+    nom = request.form["valNom"]
     prenom = request.form["valPrenom"]
     points = request.form["valPoints"]
 
-    # Connexion à la BD
     conn = mysql.connect()
     cursor = conn.cursor()
 
-    # Requête SQL UPDATE
+    #REQ SQL UPDATE
     cursor.execute("UPDATE person set "
-                   " nom='" + nom + "'"
-                   ", prenom='" + prenom + "'"
-                   ", points=" + points +
-                   " where id=" + id)
+                   ' nom="'+nom+'"'
+                   ', prenom="'+prenom+'"'
+                   ', points='+points+
+                   ' where id='+id)
 
+    #ON CONFIRME NOTRE REQUETE
     conn.commit()
     cursor.close()
 
     return make_response("Record updated", 200)
 
-# Endpoint 4 : SUPPRESSION (DELETE) - DELETE /api/persons/<id> (TP8 slide 27)
-# Utilisé par le bouton Supprimer de l'Exo 6 (slide 70)
 
+# SUPPRESSION : DELETE -> 204 (TP s.27)
 @app.route('/api/persons/<string:id>', methods=["DELETE"])
 def deletePerson(id):
-    # Connexion à la BD
+    #CONNECTION A LA BD
     conn = mysql.connect()
     cursor = conn.cursor()
 
-    # Requête SQL DELETE
-    cursor.execute("DELETE FROM person where id=" + id)
+    #REQUETE SQL DELETE
+    cursor.execute("DELETE FROM person where id="+id)
     conn.commit()
     cursor.close()
+    return make_response("Record deleted", 204)        # 204 : corps non transmis
 
-    return make_response("Record deleted", 204)
 
-
-# Lancement du serveur Flask sur le port 5000
 if __name__ == '__main__':
     app.run(port=5000, debug=True)
